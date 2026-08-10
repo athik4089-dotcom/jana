@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>
+SmartCare Cuddalore
+</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🏥 SmartCare
+<span>Cuddalore</span>
+</div>
+
+<nav>
+
+<button onclick="setMode('queue')">
+🎫 Patient Queue
+</button>
+
+<button onclick="setMode('medicine')">
+💊 Medicine Reminder
+</button>
+
+</nav>
+
+<a
+class="whatsapp"
+href="https://wa.me/919486869758"
+target="_blank">
+
+💬 WhatsApp
+
+</a>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<p class="small">
+CUDDALORE DIGITAL HEALTH
+</p>
+
+<h1>
+Skip the crowd.<br>
+<span>Care smarter.</span>
+</h1>
+
+<p>
+Book your hospital token, choose your doctor,
+and manage your medicine reminders easily.
+</p>
+
+<a
+href="#booking"
+class="primary">
+
+🎫 Book Token
+
+</a>
+
+</div>
+
+
+<div class="hero-image">
+
+<div class="tablet">
+💊
+</div>
+
+<div class="hospital">
+
+<div class="cross">
+✚
+</div>
+
+<div class="building">
+
+<div class="window"></div>
+<div class="window"></div>
+<div class="window"></div>
+
+<div class="door"></div>
+
+</div>
+
+</div>
+
+<div class="token-card">
+
+TOKEN
+
+<strong id="heroToken">
+--
+</strong>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MODE -->
+
+<div class="mode">
+
+<button
+id="queueMode"
+class="active"
+onclick="setMode('queue')">
+
+🎫 Queue Mode
+
+</button>
+
+<button
+id="medicineMode"
+onclick="setMode('medicine')">
+
+💊 Reminder Mode
+
+</button>
+
+</div>
+
+
+<!-- TOKEN -->
+
+<section id="booking">
+
+<h2>
+Book Patient Token
+</h2>
+
+<p>
+Enter patient details and select hospital and doctor.
+</p>
+
+
+<div class="grid">
+
+
+<form
+id="tokenForm"
+class="card">
+
+
+<label>
+Patient Name
+
+<input
+name="patientName"
+required
+placeholder="Patient name">
+
+</label>
+
+
+<label>
+Mobile Number
+
+<input
+name="phone"
+required
+maxlength="10"
+placeholder="10 digit mobile">
+
+</label>
+
+
+<label>
+Age
+
+<input
+name="age"
+type="number"
+placeholder="Age">
+
+</label>
+
+
+<label>
+Hospital
+
+<select
+id="hospitalSelect"
+name="hospitalId"
+required>
+
+<option value="">
+Select Hospital
+</option>
+
+</select>
+
+</label>
+
+
+<div
+id="hospitalInfo"
+class="hospital-info">
+</div>
+
+
+<label>
+Doctor
+
+<select
+id="doctorSelect"
+name="doctor"
+required
+disabled>
+
+<option>
+Select hospital first
+</option>
+
+</select>
+
+</label>
+
+
+<button
+class="primary full"
+type="submit">
+
+🎫 Generate Token
+
+</button>
+
+</form>
+
+
+<div class="token-result card">
+
+<p>
+YOUR TOKEN
+</p>
+
+<strong id="resultToken">
+--
+</strong>
+
+<h3 id="resultPatient">
+Ready
+</h3>
+
+<p id="resultDetails">
+Select your hospital and doctor.
+</p>
+
+<a
+id="mapButton"
+class="secondary"
+target="_blank">
+
+📍 Hospital Location
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HOSPITALS -->
+
+<section id="hospitals">
+
+<h2>
+Cuddalore Hospitals
+</h2>
+
+<div
+id="hospitalGrid"
+class="hospital-grid">
+
+</div>
+
+</section>
+
+
+<!-- MEDICINE -->
+
+<section
+id="medicine"
+class="medicine-section">
+
+<h2>
+💊 Medicine Reminder
+</h2>
+
+<p>
+Switching to this mode changes the theme to blue.
+</p>
+
+
+<div class="grid">
+
+<form
+id="medicineForm"
+class="card">
+
+<label>
+Patient Name
+
+<input
+name="patientName"
+required>
+
+</label>
+
+<label>
+Mobile
+
+<input
+name="phone"
+required
+maxlength="10">
+
+</label>
+
+<label>
+Medicine
+
+<input
+name="medicine"
+required
+placeholder="Tablet name">
+
+</label>
+
+<label>
+Dose
+
+<input
+name="dose"
+placeholder="1 tablet">
+
+</label>
+
+<label>
+Time
+
+<input
+name="time"
+type="time"
+required>
+
+</label>
+
+<button
+class="blue-button"
+type="submit">
+
+💊 Save Reminder
+
+</button>
+
+</form>
+
+
+<div
+class="card"
+id="reminders">
+
+<h3>
+Today's Medicines
+</h3>
+
+<div id="reminderList">
+
+No reminders yet.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+<h2>
+Need Help?
+</h2>
+
+<p>
+Chat directly on WhatsApp.
+</p>
+
+<a
+href="https://wa.me/919486869758"
+target="_blank">
+
++91 94868 69758 ↗
+
+</a>
+
+</section>
+
+
+<!-- AI BUTTON -->
+
+<button
+id="aiButton"
+onclick="toggleAI()">
+
+🤖
+
+</button>
+
+
+<!-- AI CHAT -->
+
+<div
+id="aiChat"
+class="ai-chat">
+
+<div class="ai-header">
+
+<div>
+<strong>
+🤖 SmartCare AI
+</strong>
+
+<small>
+AI Health Helper
+</small>
+</div>
+
+<button onclick="toggleAI()">
+×
+</button>
+
+</div>
+
+
+<div
+id="aiMessages"
+class="ai-messages">
+
+<div class="bot-message">
+
+👋 Hi! I'm SmartCare AI.
+
+I can help you with tokens,
+hospitals, doctors and medicine
+reminders.
+
+</div>
+
+</div>
+
+
+<div class="ai-suggestions">
+
+<button
+onclick="askAI('How do I book a token?')">
+
+🎫 Token
+
+</button>
+
+<button
+onclick="askAI('How does medicine reminder work?')">
+
+💊 Medicine
+
+</button>
+
+<button
+onclick="askAI('How can I contact SmartCare?')">
+
+💬 Help
+
+</button>
+
+</div>
+
+
+<form
+id="aiForm">
+
+<input
+id="aiInput"
+placeholder="Ask SmartCare AI..."
+required>
+
+<button>
+➤
+</button>
+
+</form>
+
+</div>
+
+
+<footer>
+
+SmartCare Cuddalore © 2026
+
+</footer>
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
